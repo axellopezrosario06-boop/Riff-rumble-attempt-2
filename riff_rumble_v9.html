@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riff Rumble 9.0: Tournament Tour</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;padding:18px;background:radial-gradient(circle at 50% 0,#40356c,#17162b 70%);color:#fff4d6;font-family:Inter,system-ui,sans-serif}main{max-width:1050px;margin:auto}.logo{text-align:center;font:clamp(19px,4vw,32px)/1.5 'Press Start 2P';color:#ffd166;text-shadow:4px 4px #9b3d78;margin:10px 0}.sub{text-align:center;color:#c9c4e8;margin:0 0 18px}.panel{background:#252342;border:3px solid #5d568c;box-shadow:0 8px 0 #100f20;border-radius:12px;padding:16px;margin-bottom:16px}h2{font:12px/1.8 'Press Start 2P';color:#55e6d0;margin:0 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.pick{background:#343158;border:2px solid #625b91;border-radius:9px;color:#fff4d6;padding:10px 7px;cursor:pointer;text-align:center}.pick.selected{border-color:#ffd166;background:#51426c;box-shadow:0 0 0 2px #ffd16655}.emoji{font-size:32px;display:block;margin-bottom:7px}.pick b{font-size:13px}.pick small{display:block;color:#c8c2e8;font-size:10px;line-height:1.4;margin-top:5px}button{font:800 12px Inter;border:0;border-radius:8px;padding:11px 15px;cursor:pointer;background:#ffd166;color:#201a37;box-shadow:0 4px 0 #bd8736}button:disabled{opacity:.4;cursor:not-allowed}.startrow,.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}#game{display:none}.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}.fighter{background:#343158;padding:10px;border-radius:8px}.name{font-weight:800;display:flex;justify-content:space-between;gap:8px;font-size:13px}.bar{height:12px;background:#15142a;border:2px solid #111025;margin-top:7px;border-radius:3px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#55e6d0,#b5f77a);transition:width .2s}.enemy .fill{background:linear-gradient(90deg,#ff5c8a,#ffad66)}canvas{display:block;width:100%;max-width:850px;height:auto;image-rendering:pixelated;border:3px solid #7167a5;border-radius:8px;background:#211e3b}.abilitybar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.ability{background:#343158;border:2px solid #625b91;border-radius:8px;padding:9px;text-align:center;min-width:0}.ability strong{display:block;color:#ffd166;font-size:12px}.ability span{font-size:10px;color:#c8c2e8;display:block;margin-top:4px}.cool{height:5px;background:#17162b;border-radius:4px;margin-top:7px;overflow:hidden}.cool i{display:block;height:100%;width:0;background:#55e6d0}.controls button{min-width:110px}.status{text-align:center;min-height:22px;color:#ffd166;font-weight:800;margin:11px 0 0}.hint{text-align:center;color:#bdb7dd;font-size:11px;line-height:1.6;margin:9px 0 0}.tiny{text-align:center;color:#aaa5cb;font-size:10px;margin-top:14px}.mobilepad{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.padbox{background:#343158;border:2px solid #625b91;border-radius:10px;padding:10px;text-align:center}.padbox label{display:block;color:#ffd166;font-size:10px;margin-bottom:8px}.stick{width:116px;height:116px;border-radius:50%;background:#201d3c;border:2px solid #8176b2;touch-action:none;position:relative;margin:auto}.nub{width:42px;height:42px;border-radius:50%;background:#55e6d0;position:absolute;left:35px;top:35px;opacity:.85}.touchactions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.touchactions button{padding:12px 4px;min-width:0}.tourn{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}.tourn span{font-size:11px;color:#c9c4e8}.celebrate{font:12px/1.8 'Press Start 2P';color:#ffd166;text-align:center;margin:8px 0}@media(pointer:coarse){.mobilepad{display:grid}}@media(max-width:600px){.mobilepad{display:grid}.abilitybar{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){body{padding:10px}.abilitybar{grid-template-columns:repeat(2,1fr)}.hud{gap:7px}.fighter{padding:8px}}
+</style></head>
+<body><main>
+<div class="logo">RIFF RUMBLE</div><p class="sub">VERSION 9.0 · TOURNAMENT TOUR · Bounce around. Blast your rivals. Own the arena.</p>
+<section class="panel" id="online"><h2>00 / ONLINE ROOM</h2><p class="hint">BETA CONNECTION TEST · Host a room and share the code, or join a friend's room. Both players need this game open on an internet-connected browser.</p><div class="startrow"><button id="hostRoom">HOST PRIVATE ROOM</button><input id="roomCode" maxlength="12" placeholder="ROOM CODE" autocomplete="off" style="width:145px;padding:11px;border-radius:8px;border:2px solid #625b91;background:#17162b;color:#fff4d6;text-transform:uppercase;font-weight:800"><button id="joinRoom">JOIN ROOM</button></div><div class="status" id="netStatus">OFFLINE · Choose host or join to test the connection</div><p class="hint" id="shareCode"></p></section>
+<section class="panel" id="select"><h2>01 / PICK YOUR INSTRUMENT</h2><p class="hint">Choose your instrument. Online room connection is currently a beta handshake; live combat synchronization is the next multiplayer step.</p><div class="tourn"><button id="tournament">🏆 TOURNAMENT: OFF</button><span id="tourInfo">Single match</span></div><div class="cards" id="choices"></div><div class="startrow"><span id="chosenText">Choose your instrument to begin.</span><button id="start" disabled>ENTER THE ARENA ▶</button></div></section>
+<section class="panel" id="game">
+<div class="hud">
+<div class="fighter"><div class="name"><span id="youName">YOU</span><span id="youHp">1000 HP</span></div><div class="bar"><div class="fill" id="youBar"></div></div></div>
+<div class="fighter enemy"><div class="name"><span id="foeName">RIVAL</span><span id="foeHp">1000 HP</span></div><div class="bar"><div class="fill" id="foeBar"></div></div></div>
+</div>
+<canvas id="arena" width="680" height="420"></canvas>
+<div class="status" id="status">BOUNCE INTO BATTLE!</div>
+<div class="abilitybar" id="abilitybar"></div><div class="controls"><button id="weakshot" style="background:#55e6d0;box-shadow:0 4px 0 #258e83">WEAK SHOT · SPACE</button></div>
+<div class="mobilepad" id="mobilepad"><div class="padbox"><label>MOVE / AIM</label><div class="stick" id="stick"><div class="nub" id="nub"></div></div></div><div class="padbox"><label>ATTACKS / DASH</label><div class="touchactions"><button data-fire="0">1</button><button data-fire="1">2</button><button data-fire="2">3</button><button data-fire="3">4</button><button id="touchDash">DASH</button><button id="touchShot">SHOT</button></div></div></div><div class="controls"><button id="restart" style="background:#55e6d0;box-shadow:0 4px 0 #258e83">CHOOSE AGAIN ↻</button><button id="pause" style="background:#c39bff;box-shadow:0 4px 0 #7961a8">PAUSE ⏸</button></div>
+<p class="hint">Your instrument ricochets around the smaller arena! Use <b>← / →</b> to rotate your aim, double-tap <b>W A S D</b> to juke-dash, <b>SPACE</b> for rapid weak shots, and <b>1–4</b> for special abilities. Touching your rival causes a damaging collision.</p>
+</section><p class="tiny">RIFF RUMBLE 9.0 · PIXEL POWERED · TURN IT UP</p>
+</main>
+<script>
+const instruments=[
+{name:'Electric Guitar',emoji:'🎸',hp:1000,damage:13,color:'#ffb347',abilities:[['Power Chord',18,2.5,'A sharp sonic bolt'],['Feedback Ring',25,5,'A close-range sound burst'],['Amp Overload',38,9,'A huge blast'],['Encore',55,15,'Massive arena shockwave']]},
+{name:'Drum Kit',emoji:'🥁',hp:1000,damage:11,color:'#ff6b8b',abilities:[['Stick Shot',14,2,'Quick drumstick projectile'],['Double Kick',24,4,'Rapid double shockwave'],['Beat Drop',39,8,'Heavy bass pulse'],['Drum Solo',52,13,'Earth-shaking blast']]},
+{name:'Keyboard',emoji:'🎹',hp:1000,damage:12,color:'#8ce6dc',abilities:[['Key Pop',15,2,'Fast note projectile'],['Arpeggio',24,4,'Three-note spread'],['Keystorm',36,8,'A storm of notes'],['Grand Finale',50,14,'Huge musical blast']]},
+{name:'Saxophone',emoji:'🎷',hp:1000,damage:12,color:'#ffd166',abilities:[['Sax Snap',15,2,'A sharp jazz note'],['Blue Note',26,4.5,'Curving sound wave'],['Jazz Blast',38,8,'Wide sound burst'],['Solo Supreme',54,14,'Legendary sax solo']]},
+{name:'Violin',emoji:'🎻',hp:1000,damage:15,color:'#c39bff',abilities:[['Bow Flick',17,2,'Quick slicing note'],['String Storm',28,5,'A fan of notes'],['Shrill Scream',42,9,'Piercing sound blast'],['Virtuoso',60,16,'A devastating crescendo']]},
+{name:'Trumpet',emoji:'🎺',hp:1000,damage:13,color:'#ff9e66',abilities:[['Brass Ping',16,2,'A bright brass shot'],['Fan Fare',27,5,'Three brass blasts'],['Brass Boom',40,9,'Explosive trumpet blast'],['Royal Entrance',57,15,'A mighty fanfare']]},
+{name:'Bass Guitar',emoji:'🎸',hp:1000,damage:12,color:'#75a7ff',abilities:[['Low Note',16,2,'A low-frequency shot'],['Bass Drop',28,5,'Ground-shaking pulse'],['Subwoofer',41,9,'A massive bass wave'],['Earthquake Riff',56,15,'The floor goes BOOM']]},
+{name:'Flute',emoji:'🪈',hp:1000,damage:11,color:'#a9e88e',abilities:[['Air Dart',13,1.8,'A fast puff of air'],['Wind Spin',23,4,'A swirling gust'],['Wind Dash',34,7,'A speedy wind burst'],['Cyclone',49,13,'A giant wind vortex']]},
+{name:'Trombone',emoji:'📯',hp:1000,damage:13,color:'#f2c14e',abilities:[['Slide Bonk',17,2,'A sliding brass blast'],['Sad Trombone',26,4.5,'A wobbly sound wave'],['BONE ZONE',42,9,'A huge trombone blast'],['MEGA SLIDE',59,15,'The ultimate slide attack']]},
+{name:'Cello',emoji:'🎻',hp:1000,damage:13,color:'#c9875a',abilities:[['Deep Pluck',17,2,'A deep resonant note'],['Cello Sweep',27,5,'A sweeping sound arc'],['Low Crescendo',40,9,'A powerful low blast'],['Final Movement',57,15,'A grand finale']]},
+{name:'Accordion',emoji:'🪗',hp:1000,damage:12,color:'#ff8fc7',abilities:[['Bellows Pop',15,2,'A quick air blast'],['Polka Spin',25,4.5,'A spinning note burst'],['Folk Fury',38,8,'A wide accordion wave'],['Party Parade',53,14,'A full-volume celebration']]},
+{name:'Harp',emoji:'🪉',hp:1000,damage:14,color:'#91e6d2',abilities:[['String Pluck',16,2,'A sparkling note'],['Glissando',27,5,'A rushing note shower'],['Angel Chord',39,9,'A radiant sound burst'],['Heavenly Encore',56,15,'A glorious final chord']]}
+];
+let selected=null,player,enemy,pHp,eHp,paused=false,over=false,last=0,shots=[],particles=[],effects=[],keys={},weakTimer=0,aimAngle=0,arrowKeys={},lastTap={},dashTimer=0,enemyDashTimer=0,playerInvuln=0,enemyInvuln=0,slowMo=1,enemyDashCooldown=1.8,slideTimer=0,playerPos={x:145,y:210,vx:3.1,vy:2.4},enemyPos={x:535,y:210,vx:-2.5,vy:2.9},cooldowns=[0,0,0,0],aim={x:340,y:210},tournament=false,roundWins=0,roundsPlayed=0,confetti=[],touchDashTimer=0;
+const $=id=>document.getElementById(id),canvas=$('arena'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+instruments.forEach((x,i)=>{let b=document.createElement('button');b.className='pick';b.innerHTML=`<span class="emoji">${x.emoji}</span><b>${x.name}</b><small>${x.hp} HP · ${x.abilities[3][0]} ultimate</small>`;b.onclick=()=>{selected=i;document.querySelectorAll('.pick').forEach(n=>n.classList.remove('selected'));b.classList.add('selected');$('chosenText').textContent=x.emoji+' '+x.name+' selected';$('start').disabled=false};$('choices').appendChild(b)});
+function start(){roundWins=0;roundsPlayed=0;startRound()}
+function startRound(){player=instruments[selected];enemy=instruments.filter((_,i)=>i!==selected)[Math.floor(Math.random()*(instruments.length-1))];pHp=player.hp;eHp=enemy.hp;paused=false;over=false;shots=[];particles=[];effects=[];cooldowns=[0,0,0,0];dashTimer=0;enemyDashTimer=0;playerInvuln=0;enemyInvuln=0;slowMo=1;enemyDashCooldown=1.2;slideTimer=0;playerPos={x:145,y:210,vx:3.3,vy:2.5};enemyPos={x:535,y:210,vx:-2.8,vy:2.3};$('select').style.display='none';$('game').style.display='block';$('youName').textContent=player.emoji+' '+player.name;$('foeName').textContent=enemy.emoji+' '+enemy.name;$('status').textContent=(tournament?'TOURNAMENT ROUND '+(roundsPlayed+1)+' · ':'')+'BATTLE START! USE 1–4!';buildAbilities();updateHud();requestAnimationFrame(loop)}
+function buildAbilities(){$('abilitybar').innerHTML='';player.abilities.forEach((a,i)=>{let d=document.createElement('div');d.className='ability';d.innerHTML=`<strong>${i+1} · ${a[0]}</strong><span>${a[3]}<br>Cooldown: ${a[2]}s</span><div class="cool"><i id="cool${i}"></i></div>`;$('abilitybar').appendChild(d)})}
+function dealDamage(target,amount){
+ let critical=Math.random()<0.01;
+ let dealt=critical?amount*1.5:amount;
+ if(target==='player')pHp=Math.max(0,pHp-dealt);else eHp=Math.max(0,eHp-dealt);
+ if(critical){
+   $('status').textContent='💥 CRITICAL HIT! '+Math.round(dealt)+' DAMAGE!';
+   let pos=target==='player'?playerPos:enemyPos;
+   for(let n=0;n<18;n++)particles.push({x:pos.x,y:pos.y,vx:(Math.random()-.5)*7,vy:(Math.random()-.5)*7,life:32,color:'#ffd166'});
+ }
+ return {dealt,critical};
+}
+function updateHud(){$('youHp').textContent=Math.ceil(Math.max(0,pHp))+' HP';$('foeHp').textContent=Math.ceil(Math.max(0,eHp))+' HP';$('youBar').style.width=Math.max(0,pHp/player.hp*100)+'%';$('foeBar').style.width=Math.max(0,eHp/enemy.hp*100)+'%'}
+function weakShot(){if(!player||paused||over||weakTimer>0)return;let dx=aim.x-playerPos.x,dy=aim.y-playerPos.y,l=Math.hypot(dx,dy)||1;shots.push({x:playerPos.x,y:playerPos.y,vx:dx/l*7,vy:dy/l*7,damage:4,life:75,color:'#fff4d6',size:4});weakTimer=.16}
+function fire(i){
+ if(!player||paused||over||cooldowns[i]>0)return;
+ let a=player.abilities[i],dx=Math.cos(aimAngle),dy=Math.sin(aimAngle),len=Math.hypot(dx,dy)||1;
+ let name=a[0],type='bolt';
+ let instIndex=instruments.findIndex(x=>x.name===player.name);
+ let style=(instIndex*4+i)%12;
+ effects.push({type:'signature',style,x:playerPos.x,y:playerPos.y,angle:aimAngle,life:.62,maxLife:.62,color:player.color,seed:instIndex*17+i*31});
+ if(player.name==='Trombone'&&i===0){
+   type='slide';slideTimer=.34;playerPos.vx=dx*13;playerPos.vy=dy*13;
+   effects.push({type:'slide',x:playerPos.x,y:playerPos.y,angle:aimAngle,life:.45,max:.45,color:player.color});
+ }else if(i===1){type='radial';effects.push({type:'ring',x:playerPos.x,y:playerPos.y,r:8,max:100,life:.42,maxLife:.42,color:player.color})}
+ else if(i===2){type='fan';effects.push({type:'fan',x:playerPos.x,y:playerPos.y,angle:aimAngle,life:.35,max:.35,color:player.color})}
+ else if(i===3){type='ultimate';effects.push({type:'ultimate',x:playerPos.x,y:playerPos.y,r:8,max:155,life:.7,maxLife:.7,color:player.color})}
+ if(type==='radial'||type==='ultimate'){
+   let count=type==='ultimate'?16:10,damage=a[1]/(type==='ultimate'?2.3:2.0);
+   for(let n=0;n<count;n++){let ang=n*Math.PI*2/count;shots.push({x:playerPos.x,y:playerPos.y,vx:Math.cos(ang)*(type==='ultimate'?5.5:4.5),vy:Math.sin(ang)*(type==='ultimate'?5.5:4.5),damage,life:75,color:player.color,size:type==='ultimate'?9:7})}
+ }else if(type==='fan'){
+   for(let n=-2;n<=2;n++){let ang=aimAngle+n*.20;shots.push({x:playerPos.x,y:playerPos.y,vx:Math.cos(ang)*6.4,vy:Math.sin(ang)*6.4,damage:a[1]/1.6,life:90,color:player.color,size:7})}
+ }else if(type!=='slide'){
+   shots.push({x:playerPos.x,y:playerPos.y,vx:dx* (5+i*.7),vy:dy*(5+i*.7),damage:a[1],life:100,color:player.color,size:5+i*2});
+ }
+ cooldowns[i]=a[2];$('status').textContent=name.toUpperCase()+'!';
+ for(let n=0;n<12;n++)particles.push({x:playerPos.x,y:playerPos.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:24,color:player.color});
+}
+function enemyFire(){if(Math.random()<.065&&!over){let dx=playerPos.x-enemyPos.x,dy=playerPos.y-enemyPos.y,l=Math.hypot(dx,dy)||1;shots.push({x:enemyPos.x,y:enemyPos.y,vx:dx/l*4.2,vy:dy/l*4.2,damage:8+Math.random()*5,life:150,color:enemy.color,size:6,foe:true})}}
+function bounce(p,r){p.x+=p.vx;p.y+=p.vy;if(p.x<r||p.x>680-r){p.vx*=-1;p.x=Math.max(r,Math.min(680-r,p.x))}if(p.y<r||p.y>420-r){p.vy*=-1;p.y=Math.max(r,Math.min(420-r,p.y))}}
+function loop(t){if($('game').style.display==='none')return;let rawDt=Math.min((t-last)/1000||.016,.04);last=t;let critical=player&&enemy&&(pHp<=player.hp*.2||eHp<=enemy.hp*.2);let targetSlow=critical?.28:1;slowMo+=(targetSlow-slowMo)*Math.min(1,rawDt*5);let dt=rawDt*slowMo;if(!paused&&!over){
+if(arrowKeys['arrowleft'])aimAngle-=3.4*dt;
+if(arrowKeys['arrowright'])aimAngle+=3.4*dt;
+if(arrowKeys['arrowup']||arrowKeys['arrowdown'])aimAngle+=(arrowKeys['arrowup']?-1:1)*2.2*dt;
+if(keys['w']||keys['a']||keys['s']||keys['d']){
+  let ax=(keys['d']?1:0)-(keys['a']?1:0),ay=(keys['s']?1:0)-(keys['w']?1:0);
+  if(ax||ay){aimAngle=Math.atan2(ay,ax)}
+}
+aim={x:playerPos.x+Math.cos(aimAngle)*300,y:playerPos.y+Math.sin(aimAngle)*300};
+weakTimer=Math.max(0,weakTimer-dt);if(keys[' '])weakShot();
+playerInvuln=Math.max(0,playerInvuln-dt);enemyInvuln=Math.max(0,enemyInvuln-dt);
+if(dashTimer>0){playerInvuln=Math.max(playerInvuln,dashTimer);dashTimer-=dt;if(dashTimer<=0){let speed=Math.hypot(playerPos.vx,playerPos.vy)||1;playerPos.vx=playerPos.vx/speed*3.8;playerPos.vy=playerPos.vy/speed*3.8}}
+bounce(playerPos,36);bounce(enemyPos,36);
+enemyDashCooldown-=dt;
+if(enemyDashCooldown<=0&&!over){
+ let dx=playerPos.x-enemyPos.x,dy=playerPos.y-enemyPos.y,l=Math.hypot(dx,dy)||1;
+ if(Math.random()<.78){enemyPos.vx=dx/l*10;enemyPos.vy=dy/l*10;enemyDashTimer=.24;effects.push({type:'slide',x:enemyPos.x,y:enemyPos.y,angle:Math.atan2(dy,dx),life:.32,max:.32,color:enemy.color});}
+ enemyDashCooldown=2.5+Math.random()*2.3;
+}
+if(enemyDashTimer>0){enemyInvuln=Math.max(enemyInvuln,enemyDashTimer);enemyDashTimer-=dt;if(enemyDashTimer<=0){let v=Math.hypot(enemyPos.vx,enemyPos.vy)||1;enemyPos.vx=enemyPos.vx/v*3.2;enemyPos.vy=enemyPos.vy/v*3.2}}
+if(slideTimer>0){slideTimer-=dt;if(slideTimer<=0){let v=Math.hypot(playerPos.vx,playerPos.vy)||1;playerPos.vx=playerPos.vx/v*3.8;playerPos.vy=playerPos.vy/v*3.8}}
+let cx=enemyPos.x-playerPos.x,cy=enemyPos.y-playerPos.y,dist=Math.hypot(cx,cy)||1;
+if(dist<72){
+  let nx=cx/dist,ny=cy/dist,overlap=72-dist;
+  playerPos.x-=nx*overlap/2;playerPos.y-=ny*overlap/2;
+  enemyPos.x+=nx*overlap/2;enemyPos.y+=ny*overlap/2;
+  let rel=(playerPos.vx-enemyPos.vx)*nx+(playerPos.vy-enemyPos.vy)*ny;
+  if(rel>0){
+    playerPos.vx-=rel*nx;playerPos.vy-=rel*ny;enemyPos.vx+=rel*nx;enemyPos.vy+=rel*ny;
+    if(dashTimer>0||slideTimer>0){dealDamage('enemy',13);enemyPos.vx=nx*11;enemyPos.vy=ny*11;$('status').textContent='JUKE HIT! ENEMY TAKES 13 DAMAGE!';}
+    else if(enemyDashTimer>0){dealDamage('enemy',11);$('status').textContent='ENEMY DASH HIT! YOU EVADED DAMAGE!';}
+    else{dealDamage('player',5);dealDamage('enemy',5);$('status').textContent='CRASH! 5 DAMAGE EACH';}
+    updateHud();playerPos.vx*=1.08;playerPos.vy*=1.08;enemyPos.vx*=1.08;enemyPos.vy*=1.08;
+  }
+}if(Math.random()<.018){enemyPos.vx+=(Math.random()-.5)*1.2;enemyPos.vy+=(Math.random()-.5)*1.2;enemyPos.vx=Math.max(-3.6,Math.min(3.6,enemyPos.vx));enemyPos.vy=Math.max(-3.6,Math.min(3.6,enemyPos.vy))}enemyFire();
+effects.forEach(f=>{f.life-=dt;if(f.type==='ring'||f.type==='ultimate')f.r=Math.min(f.max,f.r+f.max*dt/(f.maxLife||.5))});
+effects=effects.filter(f=>f.life>0);
+cooldowns=cooldowns.map(v=>Math.max(0,v-dt));cooldowns.forEach((v,i)=>{let el=$('cool'+i);if(el)el.style.width=(v/player.abilities[i][2]*100)+'%'});
+for(let s of shots){s.x+=s.vx;s.y+=s.vy;s.life--;let target=s.foe?playerPos:enemyPos;if(Math.hypot(s.x-target.x,s.y-target.y)<38){if(s.foe){if(playerInvuln<=0&&dashTimer<=0)dealDamage('player',s.damage);}else{if(enemyInvuln<=0&&enemyDashTimer<=0)dealDamage('enemy',s.damage);}s.life=0;for(let n=0;n<12;n++)particles.push({x:s.x,y:s.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:25,color:s.color})}}shots=shots.filter(s=>s.life>0&&s.x>-20&&s.x<820&&s.y>-20&&s.y<520);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(p=>p.life>0);updateHud();if(pHp<=0||eHp<=0){over=true;let won=eHp<=0;if(won){roundWins++;confetti=Array.from({length:150},()=>({x:Math.random()*680,y:-Math.random()*420,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,life:150,color:['#ffd166','#55e6d0','#ff5c8a','#c39bff'][Math.floor(Math.random()*4)]}));}roundsPlayed++;if(tournament&&roundsPlayed<3&&roundWins<2&&roundsPlayed-roundWins<2){$('status').textContent=(won?'ROUND WON! 🎉':'ROUND LOST!')+' · '+roundWins+'–'+(roundsPlayed-roundWins)+' · NEXT ROUND IN 2 SECONDS';setTimeout(()=>{if($('game').style.display!=='none'){enemy=instruments.filter((_,i)=>i!==selected&&i!==instruments.indexOf(enemy))[Math.floor(Math.random()*Math.max(1,instruments.length-2))]||instruments[(selected+1)%instruments.length];startRound()}},2000)}else{$('status').textContent=won?'🏆 VICTORY! YOU WIN THE RIFF! 🏆':'YOUR INSTRUMENT GOT MUTED! 💀';if(tournament)$('status').textContent+=' · TOURNAMENT '+(roundWins>=2?'CHAMPION':'OVER')+' ('+roundWins+' WINS)'}}}
+if(critical){ctx.save();ctx.fillStyle='rgba(145,105,255,.08)';ctx.fillRect(0,0,680,420);ctx.restore();}
+draw();requestAnimationFrame(loop)}
+function drawInstrument(p,inst,angle=0){
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);
+ // The instrument itself is the character: no square badge or tile behind it.
+ ctx.globalAlpha=.28;ctx.fillStyle='#080717';ctx.beginPath();ctx.ellipse(0,25,27,9,0,0,Math.PI*2);ctx.fill();
+ ctx.globalAlpha=1;ctx.font='58px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor=inst.color;ctx.shadowBlur=13;
+ if(inst.name==='Trombone'){ctx.strokeStyle='#f2c14e';ctx.fillStyle='#f2c14e';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-20,-13);ctx.lineTo(15,-13);ctx.lineTo(15,15);ctx.quadraticCurveTo(15,25,5,25);ctx.lineTo(-15,25);ctx.stroke();ctx.beginPath();ctx.moveTo(-20,-20);ctx.lineTo(24,-20);ctx.moveTo(-20,-6);ctx.lineTo(24,-6);ctx.stroke();ctx.beginPath();ctx.moveTo(24,-20);ctx.lineTo(31,-26);ctx.lineTo(31,0);ctx.lineTo(24,-6);ctx.stroke();ctx.beginPath();ctx.ellipse(31,-13,10,14,0,0,Math.PI*2);ctx.stroke()}else ctx.fillText(inst.emoji,0,0);ctx.shadowBlur=0;ctx.restore();
+}
+function draw(){ctx.clearRect(0,0,680,420);ctx.fillStyle='#252342';ctx.fillRect(0,0,680,420);ctx.strokeStyle='#38335f';ctx.lineWidth=1;for(let x=0;x<680;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,420);ctx.stroke()}for(let y=0;y<420;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(680,y);ctx.stroke()}ctx.strokeStyle='#ff5c8a';ctx.lineWidth=7;ctx.strokeRect(15,15,650,390);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;ctx.strokeRect(27,27,626,366);ctx.fillStyle='#ffffff12';ctx.beginPath();ctx.arc(340,210,70,0,Math.PI*2);ctx.strokeStyle='#76699e';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#ffd166';ctx.font='13px monospace';ctx.textAlign='center';ctx.fillText('RIFF RUMBLE ARENA',340,42);
+if(player){drawInstrument(playerPos,player,aimAngle);ctx.strokeStyle='#55e6d0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(playerPos.x,playerPos.y);ctx.lineTo(playerPos.x+Math.cos(aimAngle)*48,playerPos.y+Math.sin(aimAngle)*48);ctx.stroke();ctx.fillStyle='#55e6d0';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText('YOU',playerPos.x,playerPos.y-43)}
+if(enemy){drawInstrument(enemyPos,enemy,Math.atan2(enemyPos.vy,enemyPos.vx));ctx.fillStyle='#ffadbd';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText('RIVAL',enemyPos.x,enemyPos.y-43)}for(let f of effects){
+ ctx.save();ctx.globalAlpha=Math.max(0,f.life/(f.maxLife||f.max||.5));
+ ctx.strokeStyle=f.color;ctx.fillStyle=f.color;ctx.lineWidth=6;
+ if(f.type==='signature'){
+   let progress=1-f.life/(f.maxLife||.62),pulse=Math.sin(progress*Math.PI),r=22+progress*118;
+   ctx.translate(f.x,f.y);ctx.rotate(f.angle+progress*2.8);
+   ctx.lineWidth=4+(1-progress)*3;
+   if(f.style===0){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();ctx.fillRect(r-5,-5,12,12)}
+   else if(f.style===1){for(let n=0;n<8;n++){ctx.rotate(Math.PI/4);ctx.fillRect(r*.45,-4,r*.65,8)}}
+   else if(f.style===2){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r,0);ctx.lineTo(r*.72,-r*.42);ctx.lineTo(r*.72,r*.42);ctx.closePath();ctx.stroke()}
+   else if(f.style===3){for(let n=0;n<5;n++){ctx.beginPath();ctx.arc(0,0,r*(.35+n*.14),-.8,.8);ctx.stroke()}}
+   else if(f.style===4){for(let n=0;n<9;n++){let a=n*Math.PI*2/9;ctx.beginPath();ctx.moveTo(Math.cos(a)*15,Math.sin(a)*15);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);ctx.stroke()}}
+   else if(f.style===5){ctx.beginPath();for(let n=0;n<7;n++){let a=n*Math.PI/3.5,rr=n%2?r*.55:r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.stroke()}
+   else if(f.style===6){for(let n=0;n<3;n++){ctx.beginPath();ctx.ellipse(0,0,r,r*.35,n*Math.PI/3+progress*3,0,Math.PI*2);ctx.stroke()}}
+   else if(f.style===7){ctx.beginPath();ctx.moveTo(0,0);for(let n=0;n<14;n++){let a=n*.7,rr=n/14*r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.stroke()}
+   else if(f.style===8){for(let n=0;n<6;n++){ctx.fillRect(Math.cos(n*Math.PI/3)*r*.65-5,Math.sin(n*Math.PI/3)*r*.65-5,10,10)}ctx.beginPath();ctx.arc(0,0,r*.4,0,Math.PI*2);ctx.stroke()}
+   else if(f.style===9){ctx.beginPath();ctx.arc(0,0,r,-.25,.25);ctx.arc(0,0,r*.72,Math.PI-.25,Math.PI+.25);ctx.stroke()}
+   else if(f.style===10){for(let n=0;n<4;n++){ctx.beginPath();ctx.moveTo(-r,-r*.6+n*r*.4);ctx.lineTo(r,r*.6-n*r*.4);ctx.stroke()}}
+   else {for(let n=0;n<12;n++){let a=n*Math.PI/6;ctx.save();ctx.rotate(a);ctx.fillRect(r*.35,-3,r*.65,6);ctx.restore()}}
+   ctx.globalAlpha*=.28;ctx.beginPath();ctx.arc(0,0,r*.24,0,Math.PI*2);ctx.fill();
+ }
+ else if(f.type==='ring'||f.type==='ultimate'){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.stroke();if(f.type==='ultimate'){ctx.globalAlpha*=.35;ctx.fill()}}
+ else if(f.type==='fan'){ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,115,-.55,.55);ctx.closePath();ctx.stroke();ctx.globalAlpha*=.22;ctx.fill()}
+ else if(f.type==='slide'){ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.fillRect(0,-24,125,48);ctx.globalAlpha*=.45;ctx.fillRect(0,-15,125,30)}
+ ctx.restore();
+}
+for(let s of shots){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(s.x,s.y,s.size*.72,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff4d6';ctx.beginPath();ctx.arc(s.x,s.y,Math.max(2,s.size*.24),0,Math.PI*2);ctx.fill()}for(let p of particles){ctx.globalAlpha=p.life/25;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,4);ctx.globalAlpha=1}for(let c of confetti){c.x+=c.vx;c.y+=c.vy;c.life--;ctx.globalAlpha=Math.max(0,c.life/150);ctx.fillStyle=c.color;ctx.fillRect(c.x,c.y,6,9);ctx.globalAlpha=1}confetti=confetti.filter(c=>c.life>0&&c.y<440)}
+canvas.addEventListener('pointermove',e=>{if(!player)return;let r=canvas.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*680-playerPos.x,dy=(e.clientY-r.top)/r.height*420-playerPos.y;if(Math.hypot(dx,dy)>8)aimAngle=Math.atan2(dy,dx)});
+document.addEventListener('keydown',e=>{
+  let k=e.key.toLowerCase();
+  if(['w','a','s','d',' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();
+  if(k.startsWith('arrow'))arrowKeys[k]=true;
+  if(['w','a','s','d'].includes(k)&&!e.repeat){
+    let now=performance.now();
+    if(lastTap[k]&&now-lastTap[k]<280){
+      let dirs={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0]},v=dirs[k];
+      playerPos.vx=v[0]*10;playerPos.vy=v[1]*10;dashTimer=.2;
+      $('status').textContent='JUKE DASH! ⚡';
+      lastTap[k]=0;
+    }else lastTap[k]=now;
+  }
+  keys[k]=true;
+  if(['1','2','3','4'].includes(e.key))fire(Number(e.key)-1);
+  if(k===' '&&e.repeat===false)weakShot();
+});
+document.addEventListener('keyup',e=>{
+  let k=e.key.toLowerCase();keys[k]=false;if(k.startsWith('arrow'))arrowKeys[k]=false;
+});
+$('weakshot').onmousedown=()=>{keys[' ']=true};$('weakshot').onmouseup=()=>{keys[' ']=false};$('weakshot').onmouseleave=()=>{keys[' ']=false};
+$('tournament').onclick=()=>{tournament=!tournament;$('tournament').textContent='🏆 TOURNAMENT: '+(tournament?'ON':'OFF');$('tourInfo').textContent=tournament?'Best of 3 · First to 2 wins':'Single match'};
+const stick=$('stick'),nub=$('nub');let stickActive=false;function moveStick(e){if(!stickActive)return;let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.hypot(dx,dy)||1,k=Math.min(1,42/m);dx*=k;dy*=k;nub.style.left=(35+dx)+'px';nub.style.top=(35+dy)+'px';if(Math.hypot(dx,dy)>5){aimAngle=Math.atan2(dy,dx);playerPos.vx+=dx*.035;playerPos.vy+=dy*.035;let v=Math.hypot(playerPos.vx,playerPos.vy);if(v>5){playerPos.vx*=5/v;playerPos.vy*=5/v}}}stick.addEventListener('pointerdown',e=>{stickActive=true;stick.setPointerCapture(e.pointerId);moveStick(e)});stick.addEventListener('pointermove',moveStick);['pointerup','pointercancel'].forEach(ev=>stick.addEventListener(ev,()=>{stickActive=false;nub.style.left='35px';nub.style.top='35px'}));document.querySelectorAll('[data-fire]').forEach(b=>b.addEventListener('click',()=>fire(Number(b.dataset.fire))));$('touchDash').onclick=()=>{let v=Math.hypot(playerPos.vx,playerPos.vy)||1;playerPos.vx=playerPos.vx/v*12;playerPos.vy=playerPos.vy/v*12;dashTimer=.24;playerInvuln=.24;$('status').textContent='MOBILE JUKE DASH! ⚡'};$('touchShot').onpointerdown=()=>{keys[' ']=true};$('touchShot').onpointerup=()=>{keys[' ']=false};$('touchShot').onpointercancel=()=>{keys[' ']=false};
+
+// Free peer-to-peer room connection (PeerJS Cloud signaling; no game-state sync yet).
+let netPeer=null,netConn=null,roomRole=null;
+const netStatus=$('netStatus'),shareCode=$('shareCode');
+function setNetStatus(msg){netStatus.textContent=msg}
+function loadPeerJS(){return new Promise((resolve,reject)=>{if(window.Peer)return resolve();let sc=document.createElement('script');sc.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';sc.onload=()=>resolve();sc.onerror=()=>reject(new Error('Could not load PeerJS. Check your internet connection.'));document.head.appendChild(sc)})}
+function cleanRoom(v){return (v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
+$('hostRoom').onclick=async()=>{try{$('hostRoom').disabled=true;$('joinRoom').disabled=true;setNetStatus('CONNECTING TO FREE ROOM SERVICE...');await loadPeerJS();let code=Math.random().toString(36).slice(2,8).toUpperCase();roomRole='host';netPeer=new Peer('riff-'+code.toLowerCase());netPeer.on('open',()=>{$('roomCode').value=code;shareCode.textContent='SHARE THIS CODE WITH YOUR FRIEND: '+code;setNetStatus('ROOM READY · WAITING FOR PLAYER 2');$('hostRoom').disabled=false;$('joinRoom').disabled=false});netPeer.on('connection',c=>{if(netConn){c.close();return}netConn=c;wireRoom()});netPeer.on('error',e=>{setNetStatus('ROOM ERROR: '+e.type+' · Try hosting again.');$('hostRoom').disabled=false;$('joinRoom').disabled=false})}catch(e){setNetStatus(e.message);$('hostRoom').disabled=false;$('joinRoom').disabled=false}};
+$('joinRoom').onclick=async()=>{let code=cleanRoom($('roomCode').value);if(code.length!==6){setNetStatus('ENTER THE 6-CHARACTER ROOM CODE');return}try{$('hostRoom').disabled=true;$('joinRoom').disabled=true;setNetStatus('CONNECTING TO ROOM '+code+'...');await loadPeerJS();roomRole='guest';netPeer=new Peer();netPeer.on('open',()=>{netConn=netPeer.connect('riff-'+code.toLowerCase(),{reliable:true});wireRoom()});netPeer.on('error',e=>{setNetStatus('CONNECTION ERROR: '+e.type+' · Check the code and try again.');$('hostRoom').disabled=false;$('joinRoom').disabled=false})}catch(e){setNetStatus(e.message);$('hostRoom').disabled=false;$('joinRoom').disabled=false}};
+function wireRoom(){if(!netConn)return;netConn.on('open',()=>{setNetStatus('🟢 PEER CONNECTED · '+(roomRole==='host'?'YOU ARE PLAYER 1':'YOU ARE PLAYER 2'));shareCode.textContent='Connection established. Combat sync is not enabled in this beta yet.';netConn.send({type:'hello',game:'Riff Rumble',version:'9.0'})});netConn.on('data',d=>{if(d&&d.type==='hello')setNetStatus('🟢 CONNECTED TO '+(d.game||'PLAYER'));});netConn.on('close',()=>setNetStatus('PLAYER DISCONNECTED'));netConn.on('error',()=>setNetStatus('CONNECTION LOST · Try rejoining'))}
+
+$('start').onclick=start;$('restart').onclick=()=>{$('game').style.display='none';$('select').style.display='block'};$('pause').onclick=()=>{paused=!paused;$('status').textContent=paused?'PAUSED':'BACK IN THE ARENA!'};
+</script></body></html>
